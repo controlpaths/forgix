@@ -1,0 +1,27 @@
+# Efinity Interface (classic flow) - Forgix blink_led
+# Device: T8F49  Package: 49-ball FBGA
+#
+# Ball assignments (from the Forgix board schematic):
+#   aclk     -> B4  32 MHz oscillator Y2 (GPIOL_20 / PLLIN)
+#   led_r_n  -> E1  RGB LED red   (active-low, in series with R7 = 680R)
+#   led_g_n  -> F1  RGB LED green (active-low)
+#   led_b_n  -> G1  RGB LED blue  (active-low)
+
+# I/O bank voltages
+design.set_device_property("1A","VOLTAGE","3.3","IOBANK")
+design.set_device_property("1B","VOLTAGE","3.3","IOBANK")
+design.set_device_property("1C","VOLTAGE","1.1","IOBANK")
+design.set_device_property("2A","VOLTAGE","3.3","IOBANK")
+design.set_device_property("2B","VOLTAGE","3.3","IOBANK")
+
+# GPIO instances
+design.create_input_gpio("aclk")
+design.create_output_gpio("led_r_n")
+design.create_output_gpio("led_g_n")
+design.create_output_gpio("led_b_n")
+
+# Pin assignments
+design.assign_pkg_pin("aclk","B4")
+design.assign_pkg_pin("led_r_n","E1")
+design.assign_pkg_pin("led_g_n","F1")
+design.assign_pkg_pin("led_b_n","G1")

@@ -1,0 +1,33 @@
+# Efinity Interface (classic flow) - Forgix pb_led
+# Device: T8F49  Package: 49-ball FBGA
+#
+# Ball assignments (from the Forgix board schematic):
+#   aclk     -> B4  32 MHz oscillator Y2 (GPIOL_20 / PLLIN)
+#   pb_n     -> G6  push-button SW1 (GPIOR_35), active-low + internal pull-up
+#   led_r_n  -> E1  RGB LED red   (active-low)
+#   led_g_n  -> F1  RGB LED green (active-low)
+#   led_b_n  -> G1  RGB LED blue  (active-low)
+
+# I/O bank voltages
+design.set_device_property("1A","VOLTAGE","3.3","IOBANK")
+design.set_device_property("1B","VOLTAGE","3.3","IOBANK")
+design.set_device_property("1C","VOLTAGE","1.1","IOBANK")
+design.set_device_property("2A","VOLTAGE","3.3","IOBANK")
+design.set_device_property("2B","VOLTAGE","3.3","IOBANK")
+
+# GPIO instances
+design.create_input_gpio("aclk")
+design.create_input_gpio("pb_n")
+design.create_output_gpio("led_r_n")
+design.create_output_gpio("led_g_n")
+design.create_output_gpio("led_b_n")
+
+# Enable the internal weak pull-up on the button pin (active-low input)
+design.set_property("pb_n","PULL_OPTION","WEAK_PULLUP","GPIO")
+
+# Pin assignments
+design.assign_pkg_pin("aclk","B4")
+design.assign_pkg_pin("pb_n","G6")
+design.assign_pkg_pin("led_r_n","E1")
+design.assign_pkg_pin("led_g_n","F1")
+design.assign_pkg_pin("led_b_n","G1")
